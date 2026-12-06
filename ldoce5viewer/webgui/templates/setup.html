@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDOCE5 Viewer &ndash; Create Index</title>
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body class="page">
+<div class="card">
+  <h1>Welcome to the LDOCE5 Viewer</h1>
+  {% if reason %}<p class="notice">{{ reason }}</p>{% endif %}
+  <p>Select the <code>ldoce5.data</code> folder from your LDOCE5 DVD-ROM (or a copy
+  of it) on <strong>the machine running this server</strong>. Indexing takes about
+  3&ndash;10 minutes.</p>
+
+  <label for="path">Path to <code>ldoce5.data</code></label>
+  <input id="path" type="text" value="{{ data_dir }}" spellcheck="false"
+         placeholder="/path/to/ldoce5.data">
+  <p id="path-state" class="hint"></p>
+
+  <div class="actions">
+    <button id="start" class="primary" disabled>Start indexing</button>
+    <button id="cancel" hidden>Cancel</button>
+    {% if has_index_files %}
+    <button id="existing" title="An index already exists in {{ index_dir }}">Use existing index</button>
+    {% endif %}
+    {% if ready %}<a class="btn" href="/">Back to the dictionary</a>{% endif %}
+  </div>
+
+  <pre id="log" aria-live="polite" hidden></pre>
+  <p id="done" hidden>Index successfully created! <a class="btn primary" href="/?q=welcome&amp;go=1">Open the dictionary</a></p>
+  <p class="hint">Index files are stored in <code>{{ index_dir }}</code>.</p>
+</div>
+<script src="/assets/setup.js"></script>
+</body>
+</html>

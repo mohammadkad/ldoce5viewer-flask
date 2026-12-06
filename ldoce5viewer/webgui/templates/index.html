@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDOCE5 Viewer</title>
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/list-scoped.css">
+</head>
+<body>
+<header id="toolbar">
+  <button id="btn-back" title="Back (Alt+Left)" aria-label="Back">&#9664;</button>
+  <button id="btn-forward" title="Forward (Alt+Right)" aria-label="Forward">&#9654;</button>
+  <div id="searchbox">
+    <input id="q" type="search" value="{{ q }}" placeholder="Search the dictionary&hellip;"
+           autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+    <span id="searching" hidden>Searching&hellip;</span>
+  </div>
+  <button id="btn-examples" title="Search example sentences for this phrase">Examples</button>
+  <button id="btn-definitions" title="Search definitions for this phrase">Definitions</button>
+  <button id="btn-advanced" title="Advanced search">Advanced</button>
+  <span class="sep"></span>
+  <label title="Play the headword pronunciation automatically">
+    Auto-play
+    <select id="autopron">
+      <option value="">Off</option>
+      <option value="GB">British</option>
+      <option value="US">American</option>
+    </select>
+  </label>
+  <button id="btn-selection" title="Look up the text selected in the entry">Selection</button>
+  <button id="zoom-out" title="Zoom out">A&minus;</button>
+  <button id="zoom-in" title="Zoom in">A+</button>
+  <a class="btn" href="/setup" title="Create or rebuild the index">Index</a>
+  <a class="btn" href="/about" target="content">About</a>
+</header>
+
+<main id="layout">
+  <aside id="sidebar">
+    <div id="suggest" hidden></div>
+    <ul id="results" role="listbox" aria-label="Search results"></ul>
+    <p id="status" hidden></p>
+  </aside>
+  <iframe id="content" name="content" title="Dictionary entry"
+          src="/about"></iframe>
+</main>
+
+<script>
+  window.LDOCE = {
+    go: {{ (go == "1") | tojson }},
+    incrLimit: {{ incr_limit }},
+    ftsLimit: {{ fts_limit }},
+    version: {{ version | tojson }}
+  };
+</script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Advanced Search</title>
+<link rel="stylesheet" href="/static/styles/common.css">
+<link rel="stylesheet" href="/assets/advanced.css">
+<script src="/assets/bridge.js"></script>
+</head>
+<body>
+<h1>Advanced Search</h1>
+<form id="adv" action="/advanced/go" method="get">
+  <p>
+    <label for="phrase"><strong>Phrase</strong></label><br>
+    <input id="phrase" name="phrase" type="text" size="40" autofocus
+           placeholder="e.g. take * (wildcards: * and ?)">
+  </p>
+  <p class="hint">Restrict the search to headwords matching these criteria
+  (checked items inside one group are OR-ed, groups are AND-ed):</p>
+
+  {% macro node(n) %}
+    <li>
+      {% if n.children %}
+      <details>
+        <summary>
+          {% if n.code %}<label><input type="checkbox" name="code" value="{{ n.code }}"> {{ n.label }}</label>
+          {% else %}{{ n.label }}{% endif %}
+        </summary>
+        <ul>{% for c in n.children %}{{ node(c) }}{% endfor %}</ul>
+      </details>
+      {% else %}
+      <label><input type="checkbox" name="code" value="{{ n.code }}"> {{ n.label }}</label>
+      {% endif %}
+    </li>
+  {% endmacro %}
+
+  <ul id="tree">
+    {% for n in tree %}{{ node(n) }}{% endfor %}
+  </ul>
+
+  <p>
+    <button type="submit" id="go">Search</button>
+    <button type="reset" id="reset">Reset</button>
+  </p>
+</form>
+<script src="/assets/advanced.js"></script>
+</body>
+</html>

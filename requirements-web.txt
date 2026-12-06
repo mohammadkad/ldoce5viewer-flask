@@ -1,0 +1,5 @@
+Flask>=2.2
+lxml>=4.9.1
+Whoosh>=2.7.4
+# If Whoosh 2.7.4 misbehaves on your Python version, the maintained fork is a
+# drop-in replacement:  pip install Whoosh-Reloaded

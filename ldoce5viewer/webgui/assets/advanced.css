@@ -1,0 +1,11 @@
+body { margin: 10px 16px 24px; font-family: Georgia, serif; }
+h1 { font-size: x-large; border-bottom: 4px double; text-transform: uppercase; }
+.hint { color: #666; font-size: 13px; font-family: "Trebuchet MS", sans-serif; }
+#phrase { font-size: 16px; padding: 4px 6px; max-width: 100%; }
+#tree, #tree ul { list-style: none; padding-left: 1.3em; margin: 2px 0; font-family: "Trebuchet MS", sans-serif; font-size: 14px; }
+#tree { padding-left: 0; }
+#tree > li { border-bottom: 1px solid #eee; padding: 3px 0; }
+#tree summary { cursor: pointer; }
+#tree details.has-sel > summary { font-weight: bold; color: #208080; }
+#tree label { cursor: pointer; }
+button { font: inherit; font-size: 14px; padding: 4px 14px; }
